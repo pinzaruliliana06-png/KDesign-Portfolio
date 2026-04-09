@@ -1,0 +1,701 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Raleway', sans-serif;
+}
+
+body {
+    color: #56443F; 
+    line-height: 1.6;
+    background-color: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles */
+header {
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f0f0;
+    position: sticky;
+    top: 0;
+    background-color: white;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(86, 68, 63, 0.1);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #56443F; /* Chocolate Martini */
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 30px;
+    font-weight: 500;
+    position: relative;
+}
+
+nav ul li::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #C39D88; /* Sirocco */
+    transition: width 0.3s ease;
+}
+
+nav ul li:hover::after {
+    width: 100%;
+}
+
+/* HERO — DESKTOP */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 70vh; /* fix, ca să nu fie uriaș */
+    min-height: 500px; /* pentru ecrane mici */
+    text-align: center;
+    overflow: hidden;
+}
+
+/* IMAGINEA — proporțională, fără întindere */
+.hero-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* păstrează proporția, NU deformează */
+    object-position: center; /* poziționare estetică */
+    display: block;
+}
+
+/* CONȚINUT CENTRAT PE MIJLOC */
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+    width: 90%;
+    max-width: 800px;
+    color: white;
+}
+
+/* TITLU */
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    font-family: 'Raleway', sans-serif;
+}
+
+/* TEXT */
+.hero-content p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #f8f4f2;
+    font-family: 'Raleway', sans-serif;
+}
+
+/* BUTON — rotunjit, elegant */
+.hero .btn {
+    display: inline-block;
+    padding: 14px 34px;
+    border-radius: 12px;
+    border: 2px solid white;
+    background: rgba(255,255,255,0.08); /* transparent subtil */
+    backdrop-filter: blur(6px);
+    color: white;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    font-family: 'Raleway', sans-serif;
+}
+
+.hero .btn:hover {
+    background: white;
+    color: #56443F;
+    transform: translateY(-2px);
+}
+
+/* OVERLAY SUBTIL */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0; /* top:0; left:0; right:0; bottom:0 */
+    background: rgba(40,30,25,0.25); /* întunecă puțin */
+    z-index: 1;
+}
+
+/* --- MOBILE --- */
+@media (max-width: 768px) {
+
+    .hero {
+        height: 60vh; /* mai mic pe mobil */
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+        line-height: 1.4;
+        margin-bottom: 20px;
+    }
+
+    .hero .btn {
+        padding: 12px 28px;
+        border-radius: 10px;
+    }
+}
+
+/* Elegance Section - UPDATED WITH 3D BACKGROUND */
+.elegance {
+    padding: 100px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.elegance .container {
+    background: 
+        linear-gradient(135deg, 
+            rgba(245, 245, 245, 0.1) 0%, 
+            rgba(255, 255, 255, 0.05) 50%, 
+            rgba(230, 230, 230, 0.1) 100%);
+    
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 60px 40px;
+    position: relative;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    
+    /* Efect 3D subtil */
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.elegance .container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.15) 50%, 
+        transparent 100%);
+    border-radius: 16px;
+    pointer-events: none;
+}
+
+.elegance .container::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    pointer-events: none;
+}
+
+.elegance h2 {
+    font-size: 42px;
+    font-weight: 300;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    color: #56443F; /* Chocolate Martini */
+    position: relative;
+    z-index: 2;
+    font-family: 'Raleway', sans-serif;
+}
+
+.elegance .subtitle {
+    font-size: 20px;
+    color: #A47864; /* Mocha Mousse */
+    margin-bottom: 40px;
+    font-weight: 300;
+    letter-spacing: 1.5px;
+    position: relative;
+    z-index: 2;
+    font-family: 'Raleway', sans-serif;
+}
+
+.elegance p {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    color: #8B645A; /* Baltic Amber */
+    line-height: 1.8;
+    font-size: 18px;
+    position: relative;
+    z-index: 2;
+    font-family: 'Raleway', sans-serif;
+}
+
+/* Stats Section */
+.stats {
+    padding: 80px 0;
+    background-color: #faf8f7; /* culoare de bază */
+    position: relative;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        #f0e8e3 0px,
+        #f0e8e3 1px,
+        #faf8f7 1px,
+        #faf8f7 6px
+    );
+}
+
+.stats-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+    padding: 20px;
+}
+
+.stat-number {
+    font-size: 48px;
+    font-weight: 300;
+    margin-bottom: 10px;
+    color: #C39D88; /* Sirocco */
+    font-family: 'Raleway', sans-serif;
+}
+
+.stat-label {
+    font-size: 16px;
+    color: #8B645A; /* Baltic Amber */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+    font-family: 'Raleway', sans-serif;
+}
+
+/* Brands Section */
+.brands {
+    padding: 80px 0;
+    background-color: #f8f4f2;
+}
+
+.brands-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.brand-item {
+    background-color: white;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(86, 68, 63, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 4px;
+}
+
+.brand-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(86, 68, 63, 0.15);
+}
+
+.brand-item h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    font-weight: 400;
+    color: #56443F; /* Chocolate Martini */
+    font-family: 'Raleway', sans-serif;
+}
+
+.brand-item p {
+    color: #8B645A; /* Baltic Amber */
+    line-height: 1.6;
+    font-family: 'Raleway', sans-serif;
+}
+
+/* Collection Section */
+.collection {
+    padding: 80px 0;
+    text-align: center;
+    background-color: white;
+}
+
+.collection h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: #56443F; /* Chocolate Martini */
+    font-family: 'Raleway', sans-serif;
+}
+
+.collection p {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    color: #8B645A; /* Baltic Amber */
+    font-family: 'Raleway', sans-serif;
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.collection-item {
+    height: 300px;
+    background-size: cover;        /* imaginea să acopere complet itemul */
+    background-position: center;   /* centrată */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 300;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    color: #e7dedb; /* Chocolate Martini */
+    border-radius: 4px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.3); /* text vizibil pe imagine */
+    font-family: 'Raleway', sans-serif;
+}
+
+/* Imagini pentru fiecare item */
+.collection-item:nth-child(1) {
+    background-image: url('img/12.png');
+}
+
+.collection-item:nth-child(2) {
+    background-image: url('img/3.jpg');
+}
+
+.collection-item:nth-child(3) {
+    background-image: url('img/5.jpg');
+}
+
+.collection-item:nth-child(4) {
+    background-image: url('img/6.jpg');
+}
+
+/* Păstrează gradientul și hover-ul */
+.collection-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(195, 157, 136, 0.1) 0%, rgba(164, 120, 100, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.collection-item:hover::before {
+    opacity: 1;
+}
+
+.collection-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(86, 68, 63, 0.15);
+    color: #ffffff; /* Mocha Mousse */
+}
+
+/* Conversation Section */
+.conversation {
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    background-image: url('img/7.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff;
+}
+
+.conversation::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45); /* overlay semi-transparent pentru lizibilitate */
+    z-index: 1;
+}
+
+.conversation .container {
+    position: relative;
+    z-index: 2; /* textul să fie deasupra overlay-ului */
+}
+
+.conversation h2 {
+    font-size: 42px;
+    margin-bottom: 25px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    font-family: 'Raleway', sans-serif;
+    line-height: 1.3;
+}
+
+.conversation p {
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+    font-size: 18px;
+    font-weight: 300;
+    font-family: 'Raleway', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+/* Footer */
+footer {
+    background-color: #56443F; /* Chocolate Martini */
+    color: white;
+    padding: 60px 0 30px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #C39D88; /* Sirocco */
+    font-family: 'Raleway', sans-serif;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+    color: #f0e8e3;
+    transition: color 0.3s ease;
+    font-family: 'Raleway', sans-serif;
+}
+
+.footer-column ul li:hover {
+    color: #C39D88; /* Sirocco */
+    padding-left: 5px;
+}
+
+.footer-column p {
+    color: #f0e8e3;
+    margin-bottom: 15px;
+    font-family: 'Raleway', sans-serif;
+}
+
+.newsletter-form input {
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 10px;
+    border: 1px solid #8B645A; /* Baltic Amber */
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 2px;
+    font-family: 'Raleway', sans-serif;
+}
+
+.newsletter-form input::placeholder {
+    color: #C39D88; /* Sirocco */
+    font-family: 'Raleway', sans-serif;
+}
+
+.newsletter-form button {
+    padding: 10px 20px;
+    background: #A47864; /* Mocha Mousse */
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border-radius: 2px;
+    width: 100%;
+    font-family: 'Raleway', sans-serif;
+}
+
+.newsletter-form button:hover {
+    background: #C39D88; /* Sirocco */
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #8B645A; /* Baltic Amber */
+    color: #C39D88; /* Sirocco */
+    font-size: 14px;
+    font-family: 'Raleway', sans-serif;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .hero h1 {
+        font-size: 40px;
+    }
+    
+    .elegance .container {
+        padding: 40px 30px;
+    }
+    
+    .conversation h2 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+    }
+    
+    nav ul {
+        margin-top: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    nav ul li {
+        margin: 10px 15px;
+    }
+    
+    .hero h1 {
+        font-size: 36px;
+    }
+    
+    .stats-container {
+        flex-direction: column;
+    }
+    
+    .brands-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .collection h2,
+    .elegance h2,
+    .conversation h2 {
+        font-size: 30px;
+    }
+    
+    .elegance h2 {
+        font-size: 32px;
+    }
+    
+    .elegance .container {
+        padding: 30px 20px;
+        border-radius: 12px;
+    }
+    
+    .conversation h2 {
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+    
+    .conversation p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 576px) {
+    .collection-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero {
+        padding: 60px 0;
+    }
+    
+    .hero h1 {
+        font-size: 28px;
+    }
+    
+    .hero p {
+        font-size: 16px;
+    }
+    
+    .collection-item {
+        height: 200px;
+    }
+    
+    .stat-number {
+        font-size: 36px;
+    }
+    
+    .elegance h2 {
+        font-size: 28px;
+    }
+    
+    .elegance .subtitle {
+        font-size: 16px;
+    }
+    
+    .elegance .container {
+        padding: 25px 15px;
+        border-radius: 10px;
+    }
+    
+    .conversation h2 {
+        font-size: 28px;
+    }
+    
+    .conversation p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+}
